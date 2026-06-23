@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FutPeneira — Seja um Investidor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #00C96B;
+    --verde-escuro: #009B52;
+    --verde-claro: #E6FBF1;
+    --ouro: #F5A623;
+    --ouro-escuro: #C87D0F;
+    --ouro-claro: #FEF6E6;
+    --azul: #0A1A2F;
+    --azul-medio: #112240;
+    --cinza: #F5F6FA;
+    --texto: #1A1A2E;
+    --texto-muted: #6B7280;
+    --borda: rgba(0,0,0,0.1);
+    --white: #FFFFFF;
+    --usdt-verde: #26A17B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--azul);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0A1A2F 0%, #112240 50%, #0F2D4A 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,201,107,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,201,107,0.15);
+    border: 1px solid rgba(0,201,107,0.4);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--verde);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--verde);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.95;
+    text-align: center;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+    max-width: 900px;
+  }
+  .hero h1 span { color: var(--verde); }
+
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-bottom: 52px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--verde);
+    line-height: 1;
+  }
+  .hero-stat .label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: var(--verde);
+    color: var(--azul);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 16px 36px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--verde-escuro); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    font-weight: 500;
+    font-size: 15px;
+    padding: 16px 36px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); }
+
+  /* ---- SECTION BASE ---- */
+  section { padding: 80px 20px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 12px;
+  }
+  h2.section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 17px;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+
+  /* ---- PACOTES ---- */
+  #pacotes { background: var(--azul-medio); }
+
+  .pacotes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+
+  .pacote-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 36px 32px;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .pacote-card:hover { border-color: rgba(0,201,107,0.4); transform: translateY(-4px); }
+  .pacote-card.destaque {
+    border: 2px solid var(--verde);
+    background: rgba(0,201,107,0.06);
+  }
+  .destaque-badge {
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--verde);
+    color: var(--azul);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .pacote-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .pacote-icon.verde { background: rgba(0,201,107,0.15); }
+  .pacote-icon.ouro { background: rgba(245,166,35,0.15); }
+
+  .pacote-nome {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+  .pacote-valor {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .pacote-valor span { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 400; color: rgba(255,255,255,0.5); }
+  .pacote-retorno {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--verde);
+    margin-bottom: 24px;
+  }
+  .pacote-retorno.ouro { color: var(--ouro); }
+
+  .pacote-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin-bottom: 24px;
+  }
+
+  .pacote-items { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .pacote-items li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+  }
+  .pacote-items li::before {
+    content: '✓';
+    font-weight: 700;
+    color: var(--verde);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .pacote-items li.ouro-item::before { color: var(--ouro); }
+
+  .pacote-usdt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(38,161,123,0.12);
+    border: 1px solid rgba(38,161,123,0.3);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5FD8B3;
+    margin-bottom: 20px;
+  }
+  .usdt-dot { width: 8px; height: 8px; background: #26A17B; border-radius: 50%; }
+
+  .btn-pacote {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+  }
+  .btn-pacote.verde {
+    background: rgba(0,201,107,0.15);
+    color: var(--verde);
+    border: 1px solid rgba(0,201,107,0.4);
+  }
+  .btn-pacote.verde:hover { background: var(--verde); color: var(--azul); }
+  .btn-pacote.verde-solid { background: var(--verde); color: var(--azul); }
+  .btn-pacote.verde-solid:hover { background: var(--verde-escuro); }
+  .btn-pacote.ouro {
+    background: rgba(245,166,35,0.15);
+    color: var(--ouro);
+    border: 1px solid rgba(245,166,35,0.4);
+  }
+  .btn-pacote.ouro:hover { background: var(--ouro); color: var(--azul); }
+
+  /* ---- CALCULADORA ---- */
+  #calculadora { background: var(--azul); }
+  .calc-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  @media (max-width: 768px) { .calc-wrapper { grid-template-columns: 1fr; } }
+
+  .calc-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .calc-box h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .field { margin-bottom: 20px; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .field input, .field select {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    color: var(--white);
+    font-size: 15px;
+    padding: 12px 14px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field input:focus, .field select:focus { border-color: var(--verde); }
+  .field select option { background: var(--azul-medio); }
+
+  .calc-result {
+    background: rgba(0,201,107,0.08);
+    border: 1px solid rgba(0,201,107,0.25);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 24px;
+  }
+  .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .result-item .rl { font-size: 12px; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+  .result-item .rv {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--verde);
+    line-height: 1;
+  }
+  .result-total {
+    border-top: 1px solid rgba(0,201,107,0.2);
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .result-total .tl { font-size: 14px; color: rgba(255,255,255,0.6); }
+  .result-total .tv {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: #fff;
+  }
+  .result-total .tv span { font-family: 'Inter', sans-serif; font-size: 16px; color: rgba(255,255,255,0.5); }
+
+  /* ---- COMO FUNCIONA ---- */
+  #como-funciona { background: var(--azul-medio); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+  .step { text-align: center; }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: rgba(0,201,107,0.2);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .step h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .step p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  /* ---- CONTRATO ---- */
+  #contrato { background: var(--azul); }
+  .contrato-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .contrato-header {
+    background: rgba(0,201,107,0.08);
+    border-bottom: 1px solid rgba(0,201,107,0.15);
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    gap: 16px;
+  }
+  .contrato-header h3 { font-size: 18px; font-weight: 600; }
+  .contrato-badge {
+    background: rgba(0,201,107,0.15);
+    border: 1px solid rgba(0,201,107,0.35);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--verde);
+    letter-spacing: 0.05em;
+  }
+  .contrato-body {
+    padding: 32px;
+    max-height: 520px;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.7);
+  }
+  .contrato-body::-webkit-scrollbar { width: 4px; }
+  .contrato-body::-webkit-scrollbar-track { background: transparent; }
+  .contrato-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+  .contrato-body h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    margin: 24px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .contrato-body h4:first-child { margin-top: 0; }
+  .contrato-body p { margin-bottom: 12px; }
+  .contrato-body ul { padding-left: 20px; margin-bottom: 12px; }
+  .contrato-body ul li { margin-bottom: 6px; }
+  .contrato-body strong { color: var(--white); font-weight: 600; }
+  .contrato-body .highlight {
+    background: rgba(0,201,107,0.1);
+    border-left: 3px solid var(--verde);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 16px 0;
+    color: rgba(255,255,255,0.85);
+  }
+  .contrato-body .aviso {
+    background: rgba(245,166,35,0.1);
+    border-left: 3px solid var(--ouro);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 16px 0;
+    color: rgba(255,255,255,0.8);
+  }
+  .contrato-footer {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 24px 32px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .contrato-footer p { font-size: 13px; color: rgba(255,255,255,0.45); }
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .download-btn:hover { background: rgba(255,255,255,0.12); }
+
+  /* ---- FOOTER CTA ---- */
+  .footer-cta {
+    background: linear-gradient(135deg, rgba(0,201,107,0.15) 0%, rgba(0,100,50,0.08) 100%);
+    border-top: 1px solid rgba(0,201,107,0.2);
+    padding: 80px 20px;
+    text-align: center;
+  }
+  .footer-cta h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    margin-bottom: 16px;
+  }
+  .footer-cta p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 36px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .footer-cta .btn-primary { font-size: 17px; padding: 18px 44px; }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,26,47,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 0 20px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--verde); }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  @media (max-width: 600px) { .nav-links { display: none; } }
+
+  /* ---- USDT badge ---- */
+  .usdt-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(38,161,123,0.1);
+    border: 1px solid rgba(38,161,123,0.3);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #5FD8B3;
+    margin-bottom: 36px;
+  }
+  .usdt-hero svg { flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://futpeneira.com.br" class="nav-logo">FUT<span>PENEIRA</span></a>
+  <ul class="nav-links">
+    <li><a href="#pacotes">Pacotes</a></li>
+    <li><a href="#calculadora">Simulador</a></li>
+    <li><a href="#como-funciona">Como funciona</a></li>
+    <li><a href="#contrato">Contrato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="investidor">
+  <div class="hero-badge">Oportunidade de Investimento</div>
+  <h1>Invista no <span>Futebol</span><br>Brasileiro</h1>
+  <p class="hero-sub">Apoie a revelação de talentos do futebol de base e receba retornos mensais atrativos pagos em USDT.</p>
+
+  <div class="usdt-hero">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#26A17B"/><path d="M10.07 9.9c-.05.04-.3.18-1.07.18-.77 0-1.02-.14-1.07-.18-.26-.17-.26-.46 0-.63.05-.04.3-.18 1.07-.18.77 0 1.02.14 1.07.18.26.17.26.46 0 .63zm-.14-2.53V6.5H11V5.5H7v1h1.07v.87c-1.42.15-2.5.62-2.5 1.18s1.08 1.03 2.5 1.18v2.79h.86V9.73c1.42-.15 2.5-.62 2.5-1.18s-1.08-1.03-2.5-1.18z" fill="white"/></svg>
+    Pagamentos em USDT — Stablecoin Tether
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">4%</div>
+      <div class="label">Retorno/mês<br>a partir de $1.000</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">5%</div>
+      <div class="label">Retorno/mês<br>acima de $2.000</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">48%</div>
+      <div class="label">Potencial a.a.<br>pacote premium</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">USDT</div>
+      <div class="label">Moeda de<br>pagamento</div>
+    </div>
+  </div>
+
+
+</section>
+
+<!-- SOBRE O PROJETO -->
+<section id="sobre" style="background: #0A1A2F; padding: 80px 20px;">
+  <div class="container">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;">
+      <div>
+        <p class="section-label">Sobre o Projeto</p>
+        <h2 class="section-title" style="margin-bottom: 24px;">FutPeneira:<br>Onde o talento<br>encontra <span style="color:var(--verde);">oportunidade</span></h2>
+        <div style="width:48px; height:3px; background:var(--verde); border-radius:2px; margin-bottom:28px;"></div>
+        <p style="font-size:16px; color:rgba(255,255,255,0.65); line-height:1.85; margin-bottom:20px;">
+          O <strong style="color:#fff;">FutPeneira</strong> é uma plataforma brasileira dedicada à identificação, formação e desenvolvimento de atletas do futebol de base. Atuamos como uma ponte entre jovens talentos de todo o país e as oportunidades que o futebol profissional pode oferecer.
+        </p>
+        <p style="font-size:16px; color:rgba(255,255,255,0.65); line-height:1.85; margin-bottom:20px;">
+          Por meio de peneiras estruturadas, acompanhamento técnico especializado e uma rede sólida de contatos no meio esportivo, o projeto oferece a crianças e jovens as condições necessárias para desenvolver seu potencial dentro e fora dos gramados.
+        </p>
+        <p style="font-size:16px; color:rgba(255,255,255,0.65); line-height:1.85;">
+          Ao se tornar um <strong style="color:#fff;">Investidor FutPeneira</strong>, você não apenas obtém retornos financeiros mensais em USDT — você passa a fazer parte de um projeto com impacto social real, apoiando diretamente o desenvolvimento do futebol brasileiro e a transformação de vidas através do esporte.
+        </p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:28px 28px 28px 24px; display:flex; gap:20px; align-items:flex-start;">
+          <div style="font-size:32px; flex-shrink:0;">🎯</div>
+          <div>
+            <h4 style="font-size:15px; font-weight:700; margin-bottom:6px;">Missão</h4>
+            <p style="font-size:14px; color:rgba(255,255,255,0.55); line-height:1.7;">Democratizar o acesso ao futebol de alto nível, oferecendo estrutura, visibilidade e oportunidades reais a atletas em formação em todo o Brasil.</p>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:28px 28px 28px 24px; display:flex; gap:20px; align-items:flex-start;">
+          <div style="font-size:32px; flex-shrink:0;">👁️</div>
+          <div>
+            <h4 style="font-size:15px; font-weight:700; margin-bottom:6px;">Visão</h4>
+            <p style="font-size:14px; color:rgba(255,255,255,0.55); line-height:1.7;">Ser a principal plataforma de revelação de talentos do futebol de base brasileiro, reconhecida pela transparência, seriedade e compromisso com seus atletas e investidores.</p>
+          </div>
+        </div>
+        <div style="background:rgba(0,201,107,0.06); border:1px solid rgba(0,201,107,0.2); border-radius:14px; padding:28px 28px 28px 24px; display:flex; gap:20px; align-items:flex-start;">
+          <div style="font-size:32px; flex-shrink:0;">🤝</div>
+          <div>
+            <h4 style="font-size:15px; font-weight:700; margin-bottom:6px; color:var(--verde);">Compromisso com o Investidor</h4>
+            <p style="font-size:14px; color:rgba(255,255,255,0.55); line-height:1.7;">Transparência total, relatórios mensais, contratos com validade jurídica e retornos pagos pontualmente em USDT. Seu investimento é tratado com a seriedade que merece.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@media (max-width: 768px) {
+  #sobre .container > div { grid-template-columns: 1fr !important; gap: 40px !important; }
+}
+</style>
+
+<!-- PACOTES -->
+<section id="pacotes">
+  <div class="container">
+    <p class="section-label">Pacotes disponíveis</p>
+    <h2 class="section-title">Escolha seu<br>nível de investimento</h2>
+    <p class="section-desc">Dois pacotes pensados para diferentes perfis de investidor. Todos os retornos são pagos mensalmente em USDT.</p>
+
+    <div class="pacotes-grid">
+
+      <!-- PACOTE STARTER -->
+      <div class="pacote-card">
+        <div class="pacote-icon verde">⚽</div>
+        <div class="pacote-nome">Pacote Starter</div>
+        <div class="pacote-valor">$1.000 <span>USDT</span></div>
+        <div class="pacote-retorno">+ 4% de retorno por mês</div>
+        <div class="pacote-divider"></div>
+        <div class="pacote-usdt">
+          <div class="usdt-dot"></div>
+          Pagamento e rendimento em USDT
+        </div>
+        <ul class="pacote-items">
+          <li>Investimento mínimo de $1.000 USDT</li>
+          <li>Retorno fixo de 4% ao mês ($40/mês)</li>
+          <li>Acesso a relatórios mensais do projeto</li>
+          <li>Acompanhamento de atletas apoiados</li>
+          <li>Contrato digital com validade jurídica</li>
+          <li>Suporte via WhatsApp exclusivo</li>
+        </ul>
+        <a href="#contato" class="btn-pacote verde">Quero investir $1.000</a>
+      </div>
+
+      <!-- PACOTE PREMIUM -->
+      <div class="pacote-card destaque">
+        <div class="destaque-badge">⭐ Melhor retorno</div>
+        <div class="pacote-icon ouro">🏆</div>
+        <div class="pacote-nome">Pacote Premium</div>
+        <div class="pacote-valor" style="color: var(--ouro);">$2.000+ <span>USDT</span></div>
+        <div class="pacote-retorno ouro">+ 5% de retorno por mês</div>
+        <div class="pacote-divider"></div>
+        <div class="pacote-usdt" style="background: rgba(245,166,35,0.08); border-color: rgba(245,166,35,0.25); color: #FBCD7A;">
+          <div class="usdt-dot" style="background: var(--ouro);"></div>
+          Pagamento e rendimento em USDT
+        </div>
+        <ul class="pacote-items">
+          <li class="ouro-item">Investimento acima de $2.000 USDT</li>
+          <li class="ouro-item">Retorno de 5% ao mês ($100/mês p/ $2k)</li>
+          <li class="ouro-item">Relatórios detalhados e vídeos dos atletas</li>
+          <li class="ouro-item">Participação em eventos presenciais</li>
+          <li class="ouro-item">Contrato com cláusulas de valorização</li>
+          <li class="ouro-item">Gerente de conta dedicado</li>
+          <li class="ouro-item">Prioridade em novos pacotes exclusivos</li>
+        </ul>
+        <a href="#contato" class="btn-pacote ouro">Quero investir $2.000+</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section id="calculadora">
+  <div class="container">
+    <p class="section-label">Simulador de rendimento</p>
+    <h2 class="section-title">Quanto você<br>pode ganhar?</h2>
+    <div class="calc-wrapper">
+      <div>
+        <p class="section-desc" style="margin-bottom: 0;">Simule seu retorno mensal e anual com base no valor que deseja investir. Rendimentos pagos em USDT todo mês.</p>
+      </div>
+      <div class="calc-box">
+        <h3>Simulador de retorno</h3>
+        <div class="field">
+          <label>Valor a investir (em USDT)</label>
+          <input type="number" id="valorInvestimento" value="2000" min="1000" step="100" oninput="calcular()">
+        </div>
+        <div class="field">
+          <label>Período (meses)</label>
+          <select id="periodo" onchange="calcular()">
+            <option value="1">1 mês</option>
+            <option value="3">3 meses</option>
+            <option value="6">6 meses</option>
+            <option value="12" selected>12 meses</option>
+            <option value="24">24 meses</option>
+          </select>
+        </div>
+        <div class="calc-result">
+          <div class="result-grid">
+            <div class="result-item">
+              <div class="rl">Taxa mensal</div>
+              <div class="rv" id="taxaResult">5%</div>
+            </div>
+            <div class="result-item">
+              <div class="rl">Rendimento/mês</div>
+              <div class="rv" id="mensal">$100</div>
+            </div>
+          </div>
+          <div class="result-total">
+            <div class="tl">Total ao final do período</div>
+            <div class="tv" id="total">$3.200 <span>USDT</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="container">
+    <p class="section-label">Processo</p>
+    <h2 class="section-title">Como funciona</h2>
+    <p class="section-desc">Em quatro passos simples, seu dinheiro começa a trabalhar pelo futebol brasileiro — e por você.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Escolha o pacote</h4>
+        <p>Selecione o Starter ($1.000) ou Premium ($2.000+) de acordo com seu perfil de investidor.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Assine o contrato</h4>
+        <p>Contrato digital com validade jurídica, definindo prazos, retornos e obrigações das partes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Envie em USDT</h4>
+        <p>Realize o depósito na carteira de criptomoedas indicada, com comprovante para validação.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Receba todo mês</h4>
+        <p>Os rendimentos são pagos mensalmente em USDT, direto na sua carteira.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTRATO -->
+<section id="contrato">
+  <div class="container">
+    <p class="section-label">Documentação legal</p>
+    <h2 class="section-title">Contrato de<br>Investimento</h2>
+    <p class="section-desc">Leia com atenção os termos do contrato antes de investir. Transparência é um dos pilares do FutPeneira.</p>
+
+    <div style="text-align:center; margin-bottom:36px;">
+      <button onclick="toggleContrato()" id="btnContrato" style="display:inline-flex;align-items:center;gap:12px;background:rgba(0,201,107,0.12);border:1.5px solid rgba(0,201,107,0.5);color:#00C96B;font-family:'Inter',sans-serif;font-size:16px;font-weight:700;padding:18px 44px;border-radius:10px;cursor:pointer;transition:background 0.2s,transform 0.1s;">
+        <span style="font-size:20px;">📄</span>
+        <span id="btnTexto">Visualizar Contrato de Participação</span>
+        <span id="btnSeta" style="font-size:16px;transition:transform 0.3s;display:inline-block;">▼</span>
+      </button>
+    </div>
+
+    <div id="contratoWrapper" style="display:none;">
+    <div class="contrato-box">
+      <div class="contrato-header">
+        <h3>📄 Contrato de Participação — FutPeneira Investidor</h3>
+        <span class="contrato-badge">Versão 2025.1</span>
+      </div>
+      <div class="contrato-body">
+
+        <h4>1. Das partes</h4>
+        <p><strong>CONTRATANTE (Investidor):</strong> Pessoa física ou jurídica que realiza o aporte financeiro nos termos deste contrato, adiante denominado simplesmente "Investidor".</p>
+        <p><strong>CONTRATADA:</strong> FutPeneira, plataforma de formação, desenvolvimento e oportunidades para atletas do futebol de base brasileiro, com site oficial em <strong>futpeneira.com.br</strong>, adiante denominada simplesmente "FutPeneira".</p>
+
+        <h4>2. Objeto do contrato</h4>
+        <p>O presente contrato tem por objeto a participação financeira do Investidor no projeto FutPeneira, consistindo em aporte de capital destinado ao desenvolvimento e formação de atletas do futebol de base do Brasil, com retorno financeiro conforme tabela de pacotes vigente.</p>
+
+        <h4>3. Pacotes e retornos</h4>
+        <div class="highlight">
+          <strong>Pacote Starter:</strong> Aporte mínimo de <strong>$1.000 USDT</strong>. Retorno fixo de <strong>4% ao mês</strong> sobre o valor investido, pago em USDT.<br><br>
+          <strong>Pacote Premium:</strong> Aporte acima de <strong>$2.000 USDT</strong>. Retorno de <strong>5% ao mês</strong> sobre o valor investido, pago em USDT.
+        </div>
+        <p>Os retornos são calculados sobre o valor do aporte inicial e pagos mensalmente, na data acordada entre as partes no momento da formalização do investimento.</p>
+
+        <h4>4. Forma de pagamento</h4>
+        <p>Os aportes e todos os rendimentos serão realizados exclusivamente em <strong>USDT (Tether)</strong>, stablecoin atrelada ao Dólar Americano, através de endereço de carteira de criptomoedas informado pela FutPeneira no momento da contratação.</p>
+        <ul>
+          <li>O Investidor é responsável por confirmar a carteira de destino antes de realizar qualquer transferência.</li>
+          <li>Transações em blockchain são irreversíveis; a FutPeneira não se responsabiliza por erros de endereço.</li>
+          <li>Os pagamentos mensais serão efetuados até o 5º dia útil de cada mês.</li>
+        </ul>
+
+        <h4>5. Prazo do contrato</h4>
+        <p>O prazo mínimo de vigência deste contrato é de <strong>12 (doze) meses</strong> contados a partir da confirmação do aporte na blockchain. Renovações automáticas por períodos iguais caso nenhuma das partes manifeste interesse de rescisão com antecedência de 30 (trinta) dias.</p>
+
+        <h4>6. Destinação dos recursos</h4>
+        <p>Os recursos aportados pelos Investidores serão destinados exclusivamente para:</p>
+        <ul>
+          <li>Custeio de peneiras, processos seletivos e captação de talentos;</li>
+          <li>Desenvolvimento técnico e físico dos atletas selecionados;</li>
+          <li>Infraestrutura de treinos, uniformes e equipamentos;</li>
+          <li>Plataforma digital e operações administrativas do projeto;</li>
+          <li>Viagens e participação em competições e eventos esportivos.</li>
+        </ul>
+
+        <h4>7. Relatórios e transparência</h4>
+        <p>A FutPeneira compromete-se a fornecer ao Investidor:</p>
+        <ul>
+          <li>Relatório mensal de atividades enviado por e-mail ou WhatsApp;</li>
+          <li>Acesso ao acompanhamento dos atletas apoiados pelo aporte;</li>
+          <li>Comprovantes de pagamento dos rendimentos em blockchain;</li>
+          <li>Comunicações imediatas em caso de qualquer evento relevante.</li>
+        </ul>
+
+        <h4>8. Resgate antecipado</h4>
+        <div class="aviso">
+          ⚠️ <strong>Atenção:</strong> Resgates antes do prazo mínimo de 12 meses estão sujeitos a uma taxa de saída de <strong>35%</strong> sobre o valor do aporte original. O pedido de resgate deve ser formalizado com antecedência de 30 dias.
+        </div>
+
+        <h4>9. Riscos do investimento</h4>
+        <p>O Investidor declara estar ciente de que:</p>
+        <ul>
+          <li>Investimentos em projetos esportivos envolvem riscos inerentes ao negócio;</li>
+          <li>Resultados passados não garantem resultados futuros;</li>
+          <li>O mercado de criptomoedas está sujeito a volatilidade e regulações;</li>
+          <li>Este contrato não é um produto financeiro regulado pelo Banco Central do Brasil;</li>
+          <li>O Investidor deve avaliar os riscos de acordo com seu perfil financeiro.</li>
+        </ul>
+
+        <h4>10. Confidencialidade</h4>
+        <p>As partes comprometem-se a manter em sigilo todas as informações trocadas no âmbito desta parceria, incluindo dados pessoais, estratégias de negócio e informações dos atletas, conforme a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).</p>
+
+        <h4>11. Rescisão</h4>
+        <p>O contrato poderá ser rescindido por justa causa nas seguintes hipóteses:</p>
+        <ul>
+          <li>Descumprimento de qualquer cláusula por qualquer das partes;</li>
+          <li>Atraso superior a 30 (trinta) dias no pagamento dos rendimentos;</li>
+          <li>Comprovada má-fé ou fraude;</li>
+          <li>Caso fortuito ou força maior devidamente comprovado.</li>
+        </ul>
+
+        <h4>12. Foro e legislação aplicável</h4>
+        <p>As partes elegem o foro da Comarca de São Paulo — SP para dirimir eventuais controvérsias, com renúncia expressa a qualquer outro, por mais privilegiado que seja. Aplica-se a legislação brasileira vigente.</p>
+
+        <h4>13. Aceite e validade</h4>
+        <p>Este contrato entra em vigor com a confirmação do aporte pelo Investidor e a emissão do comprovante pela FutPeneira. A assinatura digital via plataforma homologada possui plena validade jurídica conforme a Medida Provisória nº 2.200-2/2001 e a Lei nº 14.063/2020.</p>
+
+        <div class="highlight">
+          Para formalizar o investimento e assinar o contrato digital, entre em contato com a equipe FutPeneira através do site <strong>futpeneira.com.br</strong> ou pelo WhatsApp oficial indicado na plataforma.
+        </div>
+
+      </div>
+      <div class="contrato-footer">
+        <p>© 2025 FutPeneira — Formação · Desenvolvimento · Oportunidade</p>
+        <a href="https://futpeneira.com.br/#contato" class="download-btn" target="_blank">
+          📩 Entrar em contato para assinar
+        </a>
+      </div>
+    </div>
+    </div><!-- fim contratoWrapper -->
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <h2>Pronto para investir<br>no futebol brasileiro?</h2>
+  <p>Junte-se ao time de investidores da FutPeneira e faça parte da história de novos talentos — com retorno garantido em USDT.</p>
+  <a href="https://wa.me/5511994757158?text=Ol%C3%A1!%20Tenho%20interesse%20em%20investir%20no%20FutPeneira.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" class="btn-primary" target="_blank">Falar com o time agora</a>
+</div>
+
+<script>
+function toggleContrato() {
+  var wrapper = document.getElementById('contratoWrapper');
+  var btnTexto = document.getElementById('btnTexto');
+  var btnSeta = document.getElementById('btnSeta');
+  var btn = document.getElementById('btnContrato');
+  if (wrapper.style.display === 'none') {
+    wrapper.style.display = 'block';
+    btnTexto.textContent = 'Fechar Contrato de Participação';
+    btnSeta.style.transform = 'rotate(180deg)';
+    btn.style.background = 'rgba(0,201,107,0.22)';
+    setTimeout(function(){ wrapper.scrollIntoView({behavior:'smooth', block:'start'}); }, 100);
+  } else {
+    wrapper.style.display = 'none';
+    btnTexto.textContent = 'Visualizar Contrato de Participação';
+    btnSeta.style.transform = 'rotate(0deg)';
+    btn.style.background = 'rgba(0,201,107,0.12)';
+    document.getElementById('contrato').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+
+function calcular() {
+  const valor = parseFloat(document.getElementById('valorInvestimento').value) || 0;
+  const meses = parseInt(document.getElementById('periodo').value);
+  const taxa = valor >= 2000 ? 0.05 : 0.04;
+  const taxaLabel = taxa === 0.05 ? '5%' : '4%';
+  const rendimentoMensal = valor * taxa;
+  const rendimentoTotal = rendimentoMensal * meses;
+  const totalFinal = valor + rendimentoTotal;
+
+  document.getElementById('taxaResult').textContent = taxaLabel;
+  document.getElementById('mensal').textContent = '$' + rendimentoMensal.toFixed(0);
+  document.getElementById('total').innerHTML = '$' + totalFinal.toLocaleString('pt-BR', {minimumFractionDigits: 0, maximumFractionDigits: 0}) + ' <span>USDT</span>';
+}
+calcular();
+</script>
+
+</body>
+</html>
